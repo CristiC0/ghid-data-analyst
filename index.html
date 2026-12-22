@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghid Data Analyst începător</title>
+<meta name="description" content="Ghid de studiu în română pentru un prim job de data analyst: plan de 8 săptămâni cu Excel, SQL și Power BI. Se bifează fiecare zi, iar un panou albastru arată progresul. Include resurse gratuite, exemple SQL, test, proiect de portofoliu și joburi. Study plan, checklist, learning roadmap.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#eef1fb);--dim:light-dark(#4a5064,#a9b1cc);--zone:light-dark(#eef2ff,#141a30);--line:light-dark(#cfd6ee,#2b3354);--blue:light-dark(#1240e0,#93abff);--on:light-dark(#fff,#0a0d18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:20px;margin-top:20px}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hero,.intro,section,footer{padding:clamp(28px,4vw,56px) max(5vw,16px,calc((100vw - 1240px)/2))}
+.hero{background:#1240e0;color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero a,.hero :focus-visible{color:#fff;outline-color:#fff}
+.big{font-size:28px;margin:20px 0 14px}
+#next{display:inline-block;background:#fff;color:#1240e0;padding:11px 18px;font-weight:600;text-decoration:none;min-height:44px}
+#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+#board a{display:grid;gap:6px;align-content:start;text-decoration:none;font-size:14px;font-weight:600;text-align:center;padding-bottom:4px}
+#board i{height:clamp(24px,3.4vw,40px);border:2px solid #ffffff80}#board i.on{background:#fff;border-color:#fff}
+nav{position:sticky;top:0;z-index:2;display:flex;overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw - 12px,4px,calc((100vw - 1240px)/2 - 12px))}
+nav a{flex:none;padding:12px;min-height:44px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none}nav a:hover{color:var(--blue)}
+.intro{padding-bottom:0}.intro p{max-width:68ch;margin:0 0 12px}.intro p:first-child{font-size:19px}
+section{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:20px clamp(24px,4vw,56px)}
+section.week:nth-of-type(even){background:var(--zone)}#proiect{background:var(--zone)}
+h2 small{display:block;font:600 16px/1.5 Inter,sans-serif;color:var(--blue)}
+.cnt{color:var(--dim);margin:8px 0 0}
+.txt>*{margin:0 0 18px}.txt>p,.txt>ul:not(.tasks),.txt>ol{max-width:70ch}.txt li{margin-bottom:6px}.txt>ul,.txt>ol{padding-left:22px}
+.tasks{list-style:none;padding:0!important;border-top:1px solid var(--line)}
+.tasks li{display:flex;gap:14px;border-bottom:1px solid var(--line);margin:0;align-items:flex-start}
+.tasks input{appearance:none;flex:none;width:26px;height:26px;margin:12px 0 0;border:2px solid var(--blue);background:var(--bg);cursor:pointer;display:grid;place-items:center}
+.tasks input:checked{background:var(--blue)}
+.tasks input:checked::after{content:"";width:7px;height:13px;border:solid var(--on);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.tasks label{flex:1;display:grid;grid-template-columns:84px minmax(0,1fr);padding:12px 0;cursor:pointer}
+.tasks label span:only-child{grid-column:1/-1}
+.tasks input:checked+label{color:var(--dim)}.tasks input:checked+label span{text-decoration:line-through}
+.done,.warn{padding:14px 16px;border:2px solid var(--blue);background:var(--bg)}.warn{border-color:var(--ink)}
+code{font:.9em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.code{position:relative;background:#0a0d18;color:#eef1fb;border:1px solid var(--line)}
+.code pre{margin:0;padding:52px 16px 16px;overflow-x:auto;font-size:14px;line-height:1.5}.code code{overflow-wrap:normal}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 16px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer}
+.copy{position:absolute;top:4px;right:4px;border:0;background:none;color:#b9c7ff}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+.bars{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:10px 14px;align-items:center}
+.bars dd{margin:0;display:flex;align-items:center;gap:10px}.bars i{height:28px;background:var(--blue)}
+footer{background:var(--zone);border-top:1px solid var(--line)}footer p{max-width:70ch}
+textarea{width:100%;max-width:560px;min-height:72px;font:16px ui-monospace,monospace;padding:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);display:block;margin:8px 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:820px){.hero,section{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#board{grid-template-columns:repeat(4,minmax(0,1fr))}.tasks label{grid-template-columns:minmax(0,1fr)}
+table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--dim)}.bars{grid-template-columns:minmax(0,96px) minmax(0,1fr)}}
+</style></head><body>
+<div class="hero"><div><h1>Ghid Data Analyst, nivel începător</h1><p class="big" id="total" aria-live="polite">48 de pași</p><a id="next" href="#s1">Începe cu săptămâna 1</a></div><div id="board" aria-label="Progres pe săptămâni"></div></div>
+<nav aria-label="Secțiuni"><a href="#cerinte">Cerințe</a><a href="#resurse">Resurse</a><a href="#metoda">Metodă</a><a href="#s1">S1</a><a href="#s2">S2</a><a href="#s3">S3</a><a href="#s4">S4</a><a href="#s5">S5</a><a href="#s6">S6</a><a href="#s7">S7</a><a href="#s8">S8</a><a href="#proiect">Proiect</a><a href="#joburi">Joburi</a><a href="#luna3">Luna 3</a><a href="#progres">Progres</a></nav>
+<div class="intro"><p>Plan de 8 săptămâni pentru cineva care a terminat informatica acum câțiva ani și reia aproape de la zero. Ordinea vine din ce cer angajatorii din Moldova: Excel, SQL, apoi Power BI. Python rămâne pentru luna a treia.</p>
+<p><b>Timp necesar:</b> circa 11 ore pe săptămână. Adică 4 zile a câte 1,5 ore, 4 ore sâmbătă și o oră de Excel când îți convine. Dacă ai mai puțin timp, lungește planul la 10-12 săptămâni și păstrează ordinea.</p></div>
+<main>
+<section class="plain" id="cerinte"><header><h2>Ce cer angajatorii</h2></header><div class="txt"><p>Din 25 de anunțuri citite pe 22 decembrie 2026, atâtea menționează fiecare instrument, fie ca cerință, fie ca avantaj:</p>
+<dl class="bars"><dt>Excel</dt><dd><i style="width:80%"></i><b>20</b></dd><dt>Power BI sau similar</dt><dd><i style="width:56%"></i><b>14</b></dd><dt>SQL</dt><dd><i style="width:52%"></i><b>13</b></dd><dt>Python</dt><dd><i style="width:24%"></i><b>6</b></dd><dt>1C</dt><dd><i style="width:16%"></i><b>4</b></dd></dl>
+<p>E o imagine dintr-o singură zi. Descrierile de pe LinkedIn nu sunt incluse, pentru că site-ul cerea autentificare.</p>
+<p>Baza SQL este aproape aceeași în SQL Server, PostgreSQL sau Oracle. Exersăm pe SQL Server, pentru că apare cel mai des dintre bazele numite, iar în săptămâna 7 vezi ce se schimbă în PostgreSQL.</p></div></section>
+<section class="plain" id="resurse"><header><h2>Resurse gratuite</h2></header><div class="txt"><h3>Cele pe care le folosim</h3>
+<table class="stack"><thead><tr><th>Resursă</th><th>Pentru ce</th><th>Cum funcționează</th></tr></thead><tbody><tr><td><a href="https://excel-practice-online.com/">Excel Practice Online</a></td><td>Excel</td><td>Explicație scurtă, apoi exercițiu direct în pagină</td></tr><tr><td><a href="https://sqlbolt.com/">SQLBolt</a></td><td>Primii pași în SQL</td><td>Lecții scurte cu exerciții în browser</td></tr><tr><td><a href="https://sqlzoo.net/wiki/SQL_Tutorial">SQLZoo</a></td><td>Multă practică SQL</td><td>Scrii interogarea și vezi rezultatul. Lecția de bază are și versiune în rusă</td></tr><tr><td><a href="https://datalemur.com/sql-tutorial">DataLemur</a></td><td>SQL mediu și interviuri</td><td>Tutorial gratuit cu 33 de lecții. Site-ul are și o parte Premium, de care nu ai nevoie</td></tr><tr><td><a href="https://pgexercises.com/">PostgreSQL Exercises</a></td><td>JOIN-uri și PostgreSQL</td><td>Rulezi interogări în browser, cu indicii și explicații</td></tr><tr><td><a href="https://learn.microsoft.com/en-us/training/paths/get-started-querying-with-transact-sql/">Microsoft Learn: T-SQL</a></td><td>SQL Server</td><td>6 module pentru începători</td></tr><tr><td><a href="https://learn.microsoft.com/en-us/training/powerplatform/power-bi">Microsoft Learn: Power BI</a></td><td>Power BI</td><td>Module gratuite. Exersezi în Power BI Desktop</td></tr><tr><td><a href="https://www.sqlbi.com/p/introducing-dax-video-course/">SQLBI: Introducing DAX</a></td><td>Formule DAX</td><td>Curs video gratuit de 84 de minute, cu subtitrări automate în rusă</td></tr><tr><td><a href="https://www.w3schools.com/sql/">W3Schools: SQL</a> și <a href="https://www.w3schools.com/excel/">Excel</a></td><td>Când uiți o comandă</td><td>Exemple scurte pe care le poți rula</td></tr></tbody></table>
+<h3>Și freeCodeCamp?</h3>
+<p>E gratuit și interactiv, dar nu îl folosim în primele două luni. Certificarea <a href="https://www.freecodecamp.org/learn/relational-databases-v9/">Relational Databases</a> include și Bash și Git, iar certificatele indică în jur de 300 de ore. E prea mult pentru ce avem nevoie acum. <a href="https://www.freecodecamp.org/learn/">Cursul lor de Python</a> e o opțiune bună pentru luna a treia.</p>
+<h3>Pentru luna a treia</h3>
+<ul><li><a href="https://futurecoder.io/">futurecoder</a>: Python de la zero, interactiv, gratuit</li><li><a href="https://www.kaggle.com/learn">Kaggle Learn</a>: cursurile gratuite Python și <a href="https://www.kaggle.com/learn/pandas">Pandas</a>. Pandas durează cam 4 ore. Cursurile lor de SQL sunt marcate ca vechi și nu mai sunt întreținute, așa că le sărim</li></ul></div></section>
+<section class="plain" id="metoda"><header><h2>Cum înveți</h2></header><div class="txt"><ol><li>Citești 30 de minute, apoi scrii singură interogări sau formule timp de o oră.</li><li>Când te blochezi, mai încearcă 15-20 de minute. Abia apoi cauți răspunsul sau întrebi un AI.</li><li>Dacă ai văzut soluția, refaci exercițiul a doua zi fără ea.</li><li>Ții un fișier <code>greseli.md</code> cu ce ai greșit și de ce. Îl recitești sâmbăta.</li></ol></div></section>
+<section class="week" id="s1"><header><h2><small>Săptămâna 1</small>Excel</h2><p class="cnt" data-k="s1"></p></header><div class="txt"><p>Secțiunile sunt din Excel Practice Online.</p>
+<ul class="tasks"><li><input type="checkbox" id="s1-luni"><label for="s1-luni"><b>Luni</b><span>Excel Basics, Basic Math, SUM, MIN, MAX, COUNT, COUNTA, AVERAGE.</span></label></li><li><input type="checkbox" id="s1-marti"><label for="s1-marti"><b>Marți</b><span>Filtering, Sort, Remove Duplicates, Flash Fill, apoi TRIM, LEFT/MID/RIGHT și Text to Columns.</span></label></li><li><input type="checkbox" id="s1-joi"><label for="s1-joi"><b>Joi</b><span>IF, COUNTIF, SUMIF, SUMIFS, COUNTIFS, Conditional Formatting.</span></label></li><li><input type="checkbox" id="s1-vineri"><label for="s1-vineri"><b>Vineri</b><span>VLOOKUP și XLOOKUP. Învață-le pe ambele, fiindcă multe fișiere vechi au VLOOKUP.</span></label></li><li><input type="checkbox" id="s1-sambata"><label for="s1-sambata"><b>Sâmbătă</b><span>Pivot Tables și un grafic. Descarcă setul <a href="https://archive.ics.uci.edu/dataset/352/online+retail">Online Retail</a>, pe care îl folosim și la proiect, și fă un raport de o pagină cu vânzările pe țară și pe lună.</span></label></li></ul>
+<p class="done"><b>Ești gata când</b> poți transforma un tabel dezordonat într-un raport de o pagină fără tutorial.</p></div></section>
+<section class="week" id="s2"><header><h2><small>Săptămâna 2</small>Baza SQL</h2><p class="cnt" data-k="s2"></p></header><div class="txt"><ul class="tasks"><li><input type="checkbox" id="s2-luni"><label for="s2-luni"><b>Luni</b><span>SQLBolt, lecțiile 1-4 și SQL Review. SQLZoo: SELECT basics.</span></label></li><li><input type="checkbox" id="s2-marti"><label for="s2-marti"><b>Marți</b><span>SQLZoo: SELECT from World și SELECT from Nobel. DataLemur, lecțiile 102-109.</span></label></li><li><input type="checkbox" id="s2-joi"><label for="s2-joi"><b>Joi</b><span>SQLBolt, lecțiile 9-12. SQLZoo: SUM and COUNT.</span></label></li><li><input type="checkbox" id="s2-vineri"><label for="s2-vineri"><b>Vineri</b><span>DataLemur, lecțiile 202-205, 209 (NULL) și 210 (CASE).</span></label></li><li><input type="checkbox" id="s2-sambata"><label for="s2-sambata"><b>Sâmbătă</b><span>Instalează <a href="https://www.microsoft.com/en-us/sql-server/sql-server-downloads">SQL Server Developer</a> și SSMS, ambele gratuite. Restaurează baza <a href="https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure">AdventureWorks</a>, versiunea OLTP. Apoi scrie un raport cu vânzările pe lună.</span></label></li></ul>
+<figure class="code"><button type="button" class="copy">Copiază</button><pre tabindex="0"><code>-- WHERE filtrează rândurile înainte de grupare, HAVING filtrează grupurile după
+SELECT
+    YEAR(OrderDate)  AS an,
+    MONTH(OrderDate) AS luna,
+    COUNT(*)         AS comenzi,
+    SUM(TotalDue)    AS vanzari
+FROM Sales.SalesOrderHeader
+WHERE OnlineOrderFlag = 1
+GROUP BY YEAR(OrderDate), MONTH(OrderDate)
+HAVING COUNT(*) &gt; 100
+ORDER BY an, luna;</code></pre></figure>
+<p class="done"><b>Ești gata când</b> poți explica diferența dintre <code>WHERE</code> și <code>HAVING</code> și de ce <code>= NULL</code> nu funcționează.</p></div></section>
+<section class="week" id="s3"><header><h2><small>Săptămâna 3</small>JOIN-uri</h2><p class="cnt" data-k="s3"></p></header><div class="txt"><p>Este cea mai importantă săptămână din plan. Nu te grăbi.</p>
+<ul class="tasks"><li><input type="checkbox" id="s3-luni"><label for="s3-luni"><b>Luni</b><span>SQLBolt, lecțiile 6-8. Desenează pe hârtie ce rânduri rămân la <code>INNER JOIN</code> și ce rânduri rămân la <code>LEFT JOIN</code>.</span></label></li><li><input type="checkbox" id="s3-marti"><label for="s3-marti"><b>Marți</b><span>SQLZoo: JOIN.</span></label></li><li><input type="checkbox" id="s3-joi"><label for="s3-joi"><b>Joi</b><span>SQLZoo: More JOIN operations și Using Null.</span></label></li><li><input type="checkbox" id="s3-vineri"><label for="s3-vineri"><b>Vineri</b><span>PostgreSQL Exercises, categoria Joins and Subqueries, primele 5 exerciții.</span></label></li><li><input type="checkbox" id="s3-sambata"><label for="s3-sambata"><b>Sâmbătă</b><span>În AdventureWorks, leagă comenzile de produse și categorii. Găsește clienții fără comenzi. Apoi provoacă intenționat rânduri duplicate și explică de unde vin.</span></label></li><li><input type="checkbox" id="s3-aplica"><label for="s3-aplica"><b>Aplică</b><span>Trimite CV-ul la primele joburi de Excel fără experiență.</span></label></li></ul>
+<figure class="code"><button type="button" class="copy">Copiază</button><pre tabindex="0"><code>-- LEFT JOIN păstrează toți clienții. Unde nu există comandă, coloanele comenzii sunt NULL
+SELECT c.CustomerID
+FROM Sales.Customer AS c
+LEFT JOIN Sales.SalesOrderHeader AS h
+    ON h.CustomerID = c.CustomerID
+WHERE h.SalesOrderID IS NULL;</code></pre></figure>
+<p class="warn"><b>Capcană frecventă:</b> dacă aduni <code>TotalDue</code> după ce ai legat comanda de liniile ei, aduni totalul o dată pentru fiecare linie. Suma iese prea mare.</p>
+<p class="done"><b>Ești gata când</b> poți prezice câte rânduri va întoarce un JOIN înainte să îl rulezi.</p></div></section>
+<section class="week" id="s4"><header><h2><small>Săptămâna 4</small>CTE, funcții fereastră și statistică</h2><p class="cnt" data-k="s4"></p></header><div class="txt"><ul class="tasks"><li><input type="checkbox" id="s4-luni"><label for="s4-luni"><b>Luni</b><span>SQLZoo: SELECT within SELECT. DataLemur, lecția 302 (CTE și subinterogări).</span></label></li><li><input type="checkbox" id="s4-marti"><label for="s4-marti"><b>Marți</b><span>DataLemur, lecțiile 303-305 (funcții fereastră, ranking, LEAD și LAG).</span></label></li><li><input type="checkbox" id="s4-joi"><label for="s4-joi"><b>Joi</b><span>SQLZoo: Window function. DataLemur, lecțiile 212 (date) și 309 (ordinea de execuție).</span></label></li><li><input type="checkbox" id="s4-vineri"><label for="s4-vineri"><b>Vineri</b><span>Statistică în Excel: medie, mediană, abatere standard, procente, corelație. Compară media cu mediana pe datele Online Retail și explică diferența.</span></label></li><li><input type="checkbox" id="s4-sambata"><label for="s4-sambata"><b>Sâmbătă</b><span>Testul de mai jos, 90 de minute, fără notițe și fără AI.</span></label></li></ul>
+<figure class="code"><button type="button" class="copy">Copiază</button><pre tabindex="0"><code>-- Primele 3 produse după vânzări din fiecare categorie
+WITH vanzari AS (
+    SELECT
+        pc.Name AS categorie,
+        p.Name  AS produs,
+        SUM(d.LineTotal) AS total
+    FROM Sales.SalesOrderDetail AS d
+    JOIN Production.Product AS p
+        ON p.ProductID = d.ProductID
+    JOIN Production.ProductSubcategory AS ps
+        ON ps.ProductSubcategoryID = p.ProductSubcategoryID
+    JOIN Production.ProductCategory AS pc
+        ON pc.ProductCategoryID = ps.ProductCategoryID
+    GROUP BY pc.Name, p.Name
+),
+clasament AS (
+    SELECT *, ROW_NUMBER() OVER (PARTITION BY categorie ORDER BY total DESC) AS loc
+    FROM vanzari
+)
+SELECT categorie, produs, total
+FROM clasament
+WHERE loc &lt;= 3
+ORDER BY categorie, loc;</code></pre></figure>
+<h3>Testul de la jumătatea planului</h3>
+<p>Folosește AdventureWorks.</p>
+<ol><li>Câte produse au prețul de listă mai mare de 1000?</li><li>Care sunt cele mai scumpe 10 produse?</li><li>Câte produse nu au culoare completată?</li><li>Câte comenzi și ce vânzări totale au fost în fiecare an?</li><li>Care clienți au peste 10 comenzi?</li><li>Câte produse are fiecare categorie, inclusiv produsele fără categorie?</li><li>Care produse nu au fost vândute niciodată?</li><li>Care este valoarea medie a unei comenzi în fiecare teritoriu?</li><li>Care este ultima comandă a fiecărui client?</li><li>Cu cât la sută au crescut sau au scăzut vânzările față de luna precedentă?</li></ol>
+<p class="warn"><b>Rezultat:</b> cu cel puțin 7 răspunsuri corecte, mergi mai departe. Sub 7, repetă săptămânile 3 și 4. Power BI poate aștepta.</p></div></section>
+<section class="week" id="s5"><header><h2><small>Săptămâna 5</small>Power BI</h2><p class="cnt" data-k="s5"></p></header><div class="txt"><p>Power BI Desktop este gratuit, dar merge doar pe Windows.</p>
+<ul class="tasks"><li><input type="checkbox" id="s5-luni"><label for="s5-luni"><b>Luni</b><span>Instalează Power BI Desktop. Urmează <a href="https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-excel-stunning-report">tutorialul cu raportul din Excel</a> până la secțiunea DAX.</span></label></li><li><input type="checkbox" id="s5-marti"><label for="s5-marti"><b>Marți</b><span>Termină tutorialul: grafice, hartă, filtru pe ani.</span></label></li><li><input type="checkbox" id="s5-joi"><label for="s5-joi"><b>Joi</b><span>Primele 8 lecții video din Introducing DAX, până la CALCULATE inclusiv.</span></label></li><li><input type="checkbox" id="s5-vineri"><label for="s5-vineri"><b>Vineri</b><span>Curăță Online Retail în Power Query: tipuri de date, valori lipsă, comenzi anulate.</span></label></li><li><input type="checkbox" id="s5-sambata"><label for="s5-sambata"><b>Sâmbătă</b><span>Construiește un dashboard cu vânzări totale, evoluție lunară, top 10 produse și filtru pe țară.</span></label></li></ul>
+<figure class="code"><button type="button" class="copy">Copiază</button><pre tabindex="0"><code>Vanzari = SUMX ( Retail, Retail[Quantity] * Retail[UnitPrice] )
+
+Vanzari UK = CALCULATE ( [Vanzari], Retail[Country] = "United Kingdom" )</code></pre></figure>
+<p class="done"><b>Ești gata când</b> cineva care nu cunoaște datele înțelege dashboardul în 30 de secunde.</p></div></section>
+<section class="week" id="s6"><header><h2><small>Săptămâna 6</small>Depozite de date</h2><p class="cnt" data-k="s6"></p></header><div class="txt"><p>Termeni pe care îi cer băncile, inclusiv maib:</p>
+<ul><li><b>Data warehouse:</b> baza centrală cu date din toate sistemele, pregătită pentru analiză.</li><li><b>Data mart:</b> o parte mai mică a ei, pentru un singur departament.</li><li><b>Tabel de fapte:</b> evenimentele măsurate, de exemplu vânzările.</li><li><b>Tabel de dimensiuni:</b> contextul lor, de exemplu clientul, produsul sau data.</li><li><b>ETL și ELT:</b> la ETL transformi datele înainte să le încarci, la ELT le încarci și le transformi acolo.</li></ul>
+<p>Programul săptămânii:</p>
+<ul class="tasks"><li><input type="checkbox" id="s6-luni"><label for="s6-luni"><b>Luni</b><span>Citește începutul <a href="https://learn.microsoft.com/en-us/power-bi/guidance/star-schema">ghidului despre star schema</a>, partea despre fapte și dimensiuni.</span></label></li><li><input type="checkbox" id="s6-marti"><label for="s6-marti"><b>Marți</b><span>Restaurează AdventureWorksDW. Găsește <code>FactInternetSales</code>, <code>DimProduct</code>, <code>DimCustomer</code> și <code>DimDate</code> și desenează legăturile.</span></label></li><li><input type="checkbox" id="s6-joi"><label for="s6-joi"><b>Joi</b><span>Conectează Power BI la AdventureWorksDW și refă un raport de vânzări.</span></label></li><li><input type="checkbox" id="s6-vineri"><label for="s6-vineri"><b>Vineri</b><span>Calitatea datelor: scrie interogări care găsesc duplicate, valori lipsă și valori imposibile.</span></label></li><li><input type="checkbox" id="s6-sambata"><label for="s6-sambata"><b>Sâmbătă</b><span>Începe proiectul: încarcă Online Retail în SQL Server și desenează star schema.</span></label></li></ul>
+<p class="done"><b>Ești gata când</b> poți desena din memorie o star schema pentru un magazin.</p></div></section>
+<section class="week" id="s7"><header><h2><small>Săptămâna 7</small>SQL Server și PostgreSQL</h2><p class="cnt" data-k="s7"></p></header><div class="txt"><ul class="tasks"><li><input type="checkbox" id="s7-luni"><label for="s7-luni"><b>Luni</b><span>View-uri și proceduri stocate, cu exemplul de mai jos.</span></label></li><li><input type="checkbox" id="s7-marti"><label for="s7-marti"><b>Marți</b><span>Indecși și planuri de execuție. În SSMS, activează Actual Execution Plan și compară aceeași interogare cu și fără index.</span></label></li><li><input type="checkbox" id="s7-joi"><label for="s7-joi"><b>Joi</b><span>PostgreSQL Exercises, categoriile Aggregates și Date, câte 3 exerciții.</span></label></li><li><input type="checkbox" id="s7-vineri"><label for="s7-vineri"><b>Vineri</b><span>Rescrie 10 interogări de-ale tale pentru PostgreSQL.</span></label></li><li><input type="checkbox" id="s7-sambata"><label for="s7-sambata"><b>Sâmbătă</b><span>Proiect: tabelele finale, verificările de calitate și o procedură stocată.</span></label></li></ul>
+<figure class="code"><button type="button" class="copy">Copiază</button><pre tabindex="0"><code>CREATE OR ALTER PROCEDURE dbo.RaportVanzari
+    @DataStart date,
+    @DataFinal date
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT TerritoryID, COUNT(*) AS comenzi, SUM(TotalDue) AS vanzari
+    FROM Sales.SalesOrderHeader
+    -- "&lt;" cu ziua următoare include toată ziua finală, chiar dacă data are și oră
+    WHERE OrderDate &gt;= @DataStart
+      AND OrderDate &lt; DATEADD(day, 1, @DataFinal)
+    GROUP BY TerritoryID;
+END;
+GO
+
+EXEC dbo.RaportVanzari @DataStart = '2013-01-01', @DataFinal = '2013-12-31';</code></pre></figure>
+<table class="stack"><thead><tr><th>Ce vrei</th><th>SQL Server</th><th>PostgreSQL</th></tr></thead><tbody><tr><td>Primele 10 rânduri</td><td><code>SELECT TOP (10) ...</code></td><td><code>... LIMIT 10</code></td></tr><tr><td>Data și ora curentă</td><td><code>GETDATE()</code></td><td><code>NOW()</code></td></tr><tr><td>Adaugi 7 zile</td><td><code>DATEADD(day, 7, d)</code></td><td><code>d + INTERVAL '7 days'</code></td></tr><tr><td>Extragi anul</td><td><code>YEAR(d)</code></td><td><code>EXTRACT(YEAR FROM d)</code></td></tr><tr><td>Unești texte</td><td><code>a + b</code> sau <code>CONCAT(a, b)</code></td><td><code>a || b</code> sau <code>CONCAT(a, b)</code></td></tr><tr><td>Înlocuiești NULL</td><td><code>ISNULL(x, 0)</code> sau <code>COALESCE(x, 0)</code></td><td><code>COALESCE(x, 0)</code></td></tr></tbody></table></div></section>
+<section class="week" id="s8"><header><h2><small>Săptămâna 8</small>Proiect, CV, interviu</h2><p class="cnt" data-k="s8"></p></header><div class="txt"><ul class="tasks"><li><input type="checkbox" id="s8-luni"><label for="s8-luni"><b>Luni</b><span>Termină dashboardul proiectului.</span></label></li><li><input type="checkbox" id="s8-marti"><label for="s8-marti"><b>Marți</b><span>Scrie README-ul: întrebarea, sursa datelor, problemele găsite, schema, concluziile.</span></label></li><li><input type="checkbox" id="s8-joi"><label for="s8-joi"><b>Joi</b><span>CV de o pagină, cu link spre proiect. Scrie ce ai construit, nu doar lista de instrumente.</span></label></li><li><input type="checkbox" id="s8-vineri"><label for="s8-vineri"><b>Vineri</b><span>5 întrebări SQL de nivel Easy de pe <a href="https://datalemur.com/questions">DataLemur</a>, cu voce tare, ca la interviu.</span></label></li><li><input type="checkbox" id="s8-sambata"><label for="s8-sambata"><b>Sâmbătă</b><span>Interviu simulat cu un prieten: 5 minute despre proiect, 3 probleme SQL, 5 întrebări teoretice.</span></label></li></ul>
+<h3>Întrebări de interviu</h3>
+<ul><li>Care e diferența dintre <code>INNER JOIN</code> și <code>LEFT JOIN</code>?</li><li>Care e diferența dintre <code>WHERE</code> și <code>HAVING</code>?</li><li>Ce diferență e între <code>ROW_NUMBER</code>, <code>RANK</code> și <code>DENSE_RANK</code>?</li><li>Cum găsești duplicatele dintr-un tabel?</li><li>Ce este un tabel de fapte și ce este o dimensiune?</li><li>Cifra din raportul tău diferă de cea din contabilitate. Ce verifici?</li></ul></div></section>
+<section class="plain" id="proiect"><header><h2>Proiectul pentru portofoliu</h2><p class="cnt" data-k="proiect"></p></header><div class="txt"><p>Un singur set de date, Online Retail, trecut prin Excel, SQL și Power BI.</p>
+<ul class="tasks"><li><input type="checkbox" id="proiect-1"><label for="proiect-1"><span>Date brute încărcate în SQL Server</span></label></li><li><input type="checkbox" id="proiect-2"><label for="proiect-2"><span>Verificări pentru duplicate, clienți lipsă, cantități negative și prețuri zero</span></label></li><li><input type="checkbox" id="proiect-3"><label for="proiect-3"><span>Un tabel de fapte și 3 dimensiuni: produs, client, dată</span></label></li><li><input type="checkbox" id="proiect-4"><label for="proiect-4"><span>5 întrebări de business cu răspuns în SQL</span></label></li><li><input type="checkbox" id="proiect-5"><label for="proiect-5"><span>O procedură stocată pentru un raport pe perioadă</span></label></li><li><input type="checkbox" id="proiect-6"><label for="proiect-6"><span>Un dashboard Power BI</span></label></li><li><input type="checkbox" id="proiect-7"><label for="proiect-7"><span>README cu sursa, definițiile coloanelor și concluziile, publicat pe GitHub</span></label></li></ul>
+<p>Pune și linkul spre setul de date în README, ca să se vadă de unde vine.</p></div></section>
+<section class="plain" id="joburi"><header><h2>Unde aplici și când</h2></header><div class="txt"><p>Anunțurile sunt din decembrie 2026 și pot expira. Folosește-le ca model de cerințe.</p>
+<table class="stack"><thead><tr><th>Când</th><th>Tip de job</th><th>Exemplu</th></tr></thead><tbody><tr><td>Din săptămâna 3</td><td>Analist cu Excel, fără experiență</td><td><a href="https://www.rabota.md/ro/locuri-de-munca/analist-comercial-si-financiar-entry-level/133784">Rusagro, entry level</a>, <a href="https://www.delucru.md/job/113316">Business Analyst, raportare Excel</a></td></tr><tr><td>După săptămâna 4</td><td>Excel și SQL</td><td><a href="https://moldcell.applytojob.com/apply/ntmCWd6Z44/Specialist-n-Analiza-Datelor">Moldcell, analiza datelor</a></td></tr><tr><td>După săptămâna 6</td><td>Power BI</td><td><a href="https://www.rabota.md/ro/locuri-de-munca/specialist-power-bi/146053">Business Analytics</a></td></tr><tr><td>După săptămâna 8</td><td>Analist de date la bancă</td><td><a href="https://www.delucru.md/job/119789">Moldindconbank</a>, minimum 1 an. <a href="https://www.rabota.md/ro/locuri-de-munca/analist-date-directia-gestiunea-datelor/139856">maib</a>, de la 2 ani</td></tr></tbody></table>
+<ul><li>Aplică și când ai mai puțină experiență decât scrie în anunț, dacă îndeplinești restul cerințelor.</li><li>Al doilea anunț din tabel e publicat de un recrutor care nu numește clientul. Află cine e angajatorul înainte să trimiți acte personale.</li><li>Multe anunțuri cer româna, rusa sau engleza. Exersează prezentarea proiectului și în engleză.</li></ul></div></section>
+<section class="plain" id="luna3"><header><h2>Luna a treia</h2></header><div class="txt"><ol><li>Python de bază, 2-3 săptămâni, pe futurecoder sau freeCodeCamp.</li><li>Kaggle Pandas, toate cele 6 lecții.</li><li>Refă curățarea datelor din proiect în pandas și compară rezultatul cu cel din SQL.</li><li>Pentru joburi de analist financiar, noțiuni de 1C și contabilitate.</li></ol></div></section>
+</main>
+<footer id="progres"><h2>Progresul tău</h2>
+<p>Bifele se salvează doar în browserul acesta. Dacă schimbi telefonul sau ștergi datele browserului, se pierd. Copiază codul din când în când și păstrează-l într-o notiță. Pe alt dispozitiv, lipește-l aici.</p>
+<label for="cod">Codul de progres</label><textarea id="cod" spellcheck="false" autocomplete="off"></textarea>
+<div class="row"><button type="button" id="save">Copiază codul</button><button type="button" id="load">Restaurează din cod</button><button type="button" id="reset">Șterge bifele</button></div><p id="msg" role="status"></p></footer>
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],KEY='ghid-da-v1',boxes=$$('.tasks input'),msg=t=>$('#msg').textContent=t;
+$$('.stack').forEach(t=>t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=t.tHead.rows[0].cells[i].textContent)));
+const weeks=$$('.week').map(s=>({id:s.id,b:[...s.querySelectorAll('.tasks input')]}));
+$('#board').innerHTML=weeks.map((w,i)=>`<a href="#${w.id}" aria-label="Săptămâna ${i+1}"><span>S${i+1}</span>${w.b.map(()=>'<i></i>').join('')}</a>`).join('');
+const cols=[...$('#board').children];
+const ids=()=>boxes.filter(b=>b.checked).map(b=>b.id);
+const draw=()=>{
+  const n=ids().length;$('#total').textContent=`${n} din ${boxes.length} pași făcuți`;
+  weeks.forEach((w,i)=>w.b.forEach((b,j)=>cols[i].querySelectorAll('i')[j].classList.toggle('on',b.checked)));
+  $$('.cnt').forEach(c=>{const b=[...$('#'+c.dataset.k).querySelectorAll('.tasks input')];c.textContent=`${b.filter(x=>x.checked).length} din ${b.length} bifate`});
+  const nx=boxes.find(b=>!b.checked),a=$('#next');
+  if(!nx){a.textContent='Ai terminat. Vezi luna a treia';a.href='#luna3';return}
+  const k=nx.closest('section').id,d=nx.nextElementSibling.querySelector('b');
+  a.href='#'+k;a.textContent=k==='proiect'?'Urmează: proiectul':`Urmează: săptămâna ${k[1]}, ${d.textContent.toLowerCase()}`;
+};
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(ids()))}catch{msg('Browserul nu permite salvarea. Copiază codul înainte să închizi pagina.')}};
+const apply=a=>{boxes.forEach(b=>b.checked=a.includes(b.id));draw()};
+let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch{}
+apply(Array.isArray(saved)?saved:[]);
+boxes.forEach(b=>b.addEventListener('change',()=>{draw();store()}));
+const copy=async(t,ok,no)=>{try{await navigator.clipboard.writeText(t);ok()}catch{no()}};
+$$('.copy').forEach(b=>b.onclick=()=>{const p=b.nextElementSibling,end=t=>{b.textContent=t;setTimeout(()=>b.textContent='Copiază',1800)};copy(p.textContent,()=>end('Copiat'),()=>{getSelection().selectAllChildren(p);end('Selectat')})});
+$('#save').onclick=()=>{const t=$('#cod');t.value='GDA:'+ids().join(',');copy(t.value,()=>msg('Cod copiat.'),()=>{t.select();msg('Codul e selectat. Copiază-l manual.')})};
+$('#load').onclick=()=>{const v=$('#cod').value.trim();if(!v.startsWith('GDA:'))return msg('Codul trebuie să înceapă cu GDA:');const a=v.slice(4).split(',').filter(Boolean);if(a.some(x=>!boxes.some(b=>b.id===x)))return msg('Codul nu este complet sau conține greșeli. Bifele au rămas neschimbate.');apply(a);store();msg(`Progres restaurat: ${a.length} pași.`)};
+let arm=0;$('#reset').onclick=e=>{const b=e.target;if(!arm){b.textContent='Apasă din nou ca să ștergi';arm=setTimeout(()=>{arm=0;b.textContent='Șterge bifele'},4000);return}clearTimeout(arm);arm=0;b.textContent='Șterge bifele';apply([]);store();msg('Bifele au fost șterse.')};
+}</script></body></html>
