@@ -1,62 +1,92 @@
 <!DOCTYPE html>
-<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ghid Data Analyst începător</title>
-<meta name="description" content="Ghid de studiu în română pentru un prim job de data analyst: plan de 8 săptămâni cu Excel, SQL și Power BI. Se bifează fiecare zi, iar un panou albastru arată progresul. Include resurse gratuite, exemple SQL, test, proiect de portofoliu și joburi. Study plan, checklist, learning roadmap.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap">
+<meta name="description" content="Plan de studiu de 8 săptămâni pentru un prim job de data analyst: Excel, SQL și Power BI, cu resurse gratuite și pași care se bifează.">
+<meta name="theme-color" content="#EDF5F6" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#08161E" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B6E85'/%3E%3Crect x='11' y='10' width='36' height='44' rx='4' fill='%23EDF5F6'/%3E%3Ccircle cx='47' cy='32' r='14' fill='%230B6E85' stroke='%233DBCCA' stroke-width='2'/%3E%3Ctext x='47' y='39' font-family='Georgia,serif' font-style='italic' font-size='21' text-anchor='middle' fill='%23EDF5F6'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#eef1fb);--dim:light-dark(#4a5064,#a9b1cc);--zone:light-dark(#eef2ff,#141a30);--line:light-dark(#cfd6ee,#2b3354);--blue:light-dark(#1240e0,#93abff);--on:light-dark(#fff,#0a0d18)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Culorile, fonturile și formele vin din Verba (tema "Tidewater") */
+:root{color-scheme:light dark;
+--bg:light-dark(#EDF5F6,#08161E);--surface:light-dark(#FAFDFD,#0F222C);--sunken:light-dark(#DFEBEE,#061118);
+--ink:light-dark(#0D2633,#E1EFF2);--soft:light-dark(#2E4A58,#B0C9D1);--muted:light-dark(#5E7985,#7E99A5);--rule:light-dark(#C8DCE1,#1E3743);
+--accent:light-dark(#0B6E85,#5CCFDB);--accent-ink:light-dark(#F3FBFC,#04222B);--accent-soft:light-dark(#D2EAF0,#113542);--aqua:light-dark(#2DB4C3,#3DBCCA);
+--hero:light-dark(#0B6E85,#0E4B5C);--hero-ink:light-dark(#F3FBFC,#E3F7FA);--gold:light-dark(#A9741B,#E0AE5C);
+--shadow:0 1px 2px light-dark(#0d26330f,transparent),0 6px 18px light-dark(#0d263312,transparent);
+--display:"EB Garamond",Georgia,serif;--serif:"Source Serif 4",Georgia,serif;--ui:Inter,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.big{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.05}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:20px;margin-top:20px}
-a{color:var(--blue);text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.hero,.intro,section,footer{padding:clamp(28px,4vw,56px) max(5vw,16px,calc((100vw - 1240px)/2))}
-.hero{background:#1240e0;color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero a,.hero :focus-visible{color:#fff;outline-color:#fff}
-.big{font-size:28px;margin:20px 0 14px}
-#next{display:inline-block;background:#fff;color:#1240e0;padding:11px 18px;font-weight:600;text-decoration:none;min-height:44px}
-#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
-#board a{display:grid;gap:6px;align-content:start;text-decoration:none;font-size:14px;font-weight:600;text-align:center;padding-bottom:4px}
-#board i{height:clamp(24px,3.4vw,40px);border:2px solid #ffffff80}#board i.on{background:#fff;border-color:#fff}
-nav{position:sticky;top:0;z-index:2;display:flex;overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw - 12px,4px,calc((100vw - 1240px)/2 - 12px))}
-nav a{flex:none;padding:12px;min-height:44px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none}nav a:hover{color:var(--blue)}
-.intro{padding-bottom:0}.intro p{max-width:68ch;margin:0 0 12px}.intro p:first-child{font-size:19px}
-section{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:20px clamp(24px,4vw,56px)}
-section.week:nth-of-type(even){background:var(--zone)}#proiect{background:var(--zone)}
-h2 small{display:block;font:600 16px/1.5 Inter,sans-serif;color:var(--blue)}
-.cnt{color:var(--dim);margin:8px 0 0}
-.txt>*{margin:0 0 18px}.txt>p,.txt>ul:not(.tasks),.txt>ol{max-width:70ch}.txt li{margin-bottom:6px}.txt>ul,.txt>ol{padding-left:22px}
-.tasks{list-style:none;padding:0!important;border-top:1px solid var(--line)}
-.tasks li{display:flex;gap:14px;border-bottom:1px solid var(--line);margin:0;align-items:flex-start}
-.tasks input{appearance:none;flex:none;width:26px;height:26px;margin:12px 0 0;border:2px solid var(--blue);background:var(--bg);cursor:pointer;display:grid;place-items:center}
-.tasks input:checked{background:var(--blue)}
-.tasks input:checked::after{content:"";width:7px;height:13px;border:solid var(--on);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
-.tasks label{flex:1;display:grid;grid-template-columns:84px minmax(0,1fr);padding:12px 0;cursor:pointer}
-.tasks label span:only-child{grid-column:1/-1}
-.tasks input:checked+label{color:var(--dim)}.tasks input:checked+label span{text-decoration:line-through}
-.done,.warn{padding:14px 16px;border:2px solid var(--blue);background:var(--bg)}.warn{border-color:var(--ink)}
-code{font:.9em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
-.code{position:relative;background:#0a0d18;color:#eef1fb;border:1px solid var(--line)}
-.code pre{margin:0;padding:52px 16px 16px;overflow-x:auto;font-size:14px;line-height:1.5}.code code{overflow-wrap:normal}
-button{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 16px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer}
-.copy{position:absolute;top:4px;right:4px;border:0;background:none;color:#b9c7ff}
-table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
-.bars{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:10px 14px;align-items:center}
-.bars dd{margin:0;display:flex;align-items:center;gap:10px}.bars i{height:28px;background:var(--blue)}
-footer{background:var(--zone);border-top:1px solid var(--line)}footer p{max-width:70ch}
-textarea{width:100%;max-width:560px;min-height:72px;font:16px ui-monospace,monospace;padding:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);display:block;margin:8px 0 12px}
-.row{display:flex;flex-wrap:wrap;gap:10px}
-@media(max-width:820px){.hero,section{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){#board{grid-template-columns:repeat(4,minmax(0,1fr))}.tasks label{grid-template-columns:minmax(0,1fr)}
-table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--dim)}.bars{grid-template-columns:minmax(0,96px) minmax(0,1fr)}}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--serif);overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.page{max-width:760px;margin:auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,54px);line-height:1.12;letter-spacing:-.4px}h2{font-size:34px;line-height:1.2}h3{font-size:23px;font-weight:600;line-height:1.25;margin-top:28px}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.label,h2 small{display:block;font:500 12px/1.4 var(--ui);letter-spacing:1.6px;text-transform:uppercase;color:var(--accent)}h2 small{margin-bottom:4px}
+.cap,.cnt{font:400 14px/1.4 var(--ui);color:var(--muted);margin:0}
+.top{padding:40px 0 24px}
+.card,.tasks,.txt table,.bars{background:var(--surface);border:1px solid var(--rule);border-radius:22px;box-shadow:var(--shadow)}
+.lesson{position:relative;overflow:hidden;background:var(--hero);border-color:var(--hero);color:var(--hero-ink);padding:28px 24px;text-align:center}
+.lesson>*{position:relative}.lesson .label{color:var(--hero-ink);opacity:.85}
+.lesson svg{position:absolute;right:-110px;top:-120px;width:300px;opacity:.5}
+#nt{font:500 38px/1.2 var(--display);margin:10px 0 6px}#nd{font-style:italic;font-size:17px;max-width:52ch;margin:0 auto 20px;opacity:.92}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 24px;border-radius:99px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);font:600 15px/1.2 var(--ui);letter-spacing:.2px;text-decoration:none;cursor:pointer}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.btn,.copy{transition:transform .16s,opacity .16s}.btn:active,.copy:active{transform:scale(.97);opacity:.75}#weeks i,.tasks input{transition:background .2s}}
+.stats{margin:24px 0 0;padding:24px}
+.kpis{display:grid;grid-template-columns:1fr 1px 1fr;text-align:center;margin-bottom:24px}.kpis hr{border:0;background:var(--rule);margin:0;width:1px}
+.kpis .label{color:var(--muted)}.kpis b{display:block;font:500 40px/1.2 var(--display)}
+#weeks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+#weeks a{display:grid;align-content:end;gap:3px;text-decoration:none;text-align:center;font:500 14px/1 var(--ui);color:var(--muted);min-height:92px}
+#weeks i{height:9px;border-radius:3px;background:var(--rule)}#weeks i.on{background:var(--aqua)}#weeks .now i.on{background:var(--accent)}
+#weeks span{margin-top:6px;padding:7px 0;border-radius:99px}#weeks .now span{background:var(--accent-soft);color:var(--accent)}
+.stats .cap{text-align:center;margin-top:8px}
+.intro{margin-top:32px}.intro p{margin:0 0 12px}.intro p:first-child{font-size:19px}
+.orn{display:flex;align-items:center;justify-content:center;gap:8px;margin:40px 0 0}.orn::before,.orn::after{content:"";width:40px;height:1px;background:var(--rule);margin:0 4px}
+.orn i{width:4px;height:4px;border-radius:9px;background:var(--aqua)}.orn i:nth-child(2){width:6px;height:6px;background:var(--accent)}
+section,footer{padding-top:48px}
+section header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:4px 16px;margin-bottom:16px}
+.txt>*{margin:0 0 16px}.txt>h3{margin:28px 0 12px}.txt>ul:not(.tasks),.txt>ol{padding-left:22px}.txt li{margin-bottom:8px}.txt li::marker{color:var(--accent)}
+.txt>ul:not(.tasks)+.orn{margin:0}
+.txt .tasks{list-style:none;padding:0;overflow:hidden}
+.tasks li{display:flex;gap:16px;align-items:flex-start;margin:0;padding:0 20px}.tasks li+li{border-top:1px solid var(--rule)}
+.tasks input{appearance:none;flex:none;width:28px;height:28px;margin:16px 0 0;border-radius:99px;border:1.5px solid var(--aqua);background:var(--accent-soft);cursor:pointer;display:grid;place-items:center}
+.tasks input:checked{background:var(--accent);border-color:var(--accent)}
+.tasks input:checked::after{content:"";width:6px;height:11px;border:solid var(--accent-ink);border-width:0 2px 2px 0;transform:translateY(-1.5px) rotate(45deg)}
+.tasks label{flex:1;padding:15px 0;cursor:pointer}.tasks label b{display:block;font:500 21px/1.35 var(--display)}
+.tasks label span:only-child{display:block;padding-top:2px}
+.tasks input:checked+label{color:var(--muted)}
+.done,.warn{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:14px;padding:14px 18px}
+.warn{background:var(--surface);border-left-color:var(--gold)}.warn b{color:var(--gold)}
+code{font:.86em/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.code{background:var(--sunken);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.code pre{margin:0;padding:0 18px 18px;overflow-x:auto}.code code{overflow-wrap:normal;font-size:14px}
+.copy{display:block;margin-left:auto;min-height:44px;padding:0 18px;border:0;background:none;color:var(--accent);font:600 13px var(--ui);cursor:pointer}
+.txt table{width:100%;border-collapse:separate;border-spacing:0;font-size:16px;line-height:1.45}
+th{font:500 12px/1.4 var(--ui);letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+th,td{text-align:start;vertical-align:top;padding:13px 10px}td{border-top:1px solid var(--rule)}th:first-child,td:first-child{padding-left:20px}th:last-child,td:last-child{padding-right:20px}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 16px;align-items:center;padding:22px 24px}
+.bars dt{font:500 15px/1.3 var(--ui)}.bars dd{margin:0;padding-right:44px;display:flex;align-items:center;gap:10px}.bars i{flex:none;height:10px;border-radius:5px;background:var(--aqua)}.bars b{font:500 24px/1 var(--display)}
+footer .card{padding:24px}footer p{margin:0 0 16px}footer h2{margin-bottom:16px}
+textarea{display:block;width:100%;min-height:84px;margin:8px 0 16px;padding:12px 16px;border:1px solid var(--rule);border-radius:14px;background:var(--bg);color:var(--ink);font:16px/1.4 ui-monospace,monospace;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px}#msg{margin:14px 0 0;min-height:1.5em;font:14px/1.5 var(--ui);color:var(--soft)}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--surface);border-top:1px solid var(--rule);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+nav a{flex:1;max-width:120px;display:grid;justify-items:center;gap:2px;font:500 12px/1.4 var(--ui);color:var(--muted);text-decoration:none}
+nav svg{width:56px;height:30px;padding:5px 18px;border-radius:99px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav a.on{color:var(--accent)}nav a.on svg{background:var(--accent-soft)}
+@media(max-width:600px){.page{padding:0 16px}.top{padding-top:28px}.stats{padding:20px 14px}#weeks{gap:6px}
+.stack thead{display:none}.stack tr{display:grid;padding:12px 18px}.stack tr+tr{border-top:1px solid var(--rule)}.stack td,.stack td:first-child,.stack td:last-child{border:0;padding:2px 0}
+.stack td:first-child{font:500 20px/1.35 var(--display)}.stack td:not(:first-child)::before{content:attr(data-l) ": ";font:500 13px var(--ui);color:var(--muted)}}
 </style></head><body>
-<div class="hero"><div><h1>Ghid Data Analyst, nivel începător</h1><p class="big" id="total" aria-live="polite">48 de pași</p><a id="next" href="#s1">Începe cu săptămâna 1</a></div><div id="board" aria-label="Progres pe săptămâni"></div></div>
-<nav aria-label="Secțiuni"><a href="#cerinte">Cerințe</a><a href="#resurse">Resurse</a><a href="#metoda">Metodă</a><a href="#s1">S1</a><a href="#s2">S2</a><a href="#s3">S3</a><a href="#s4">S4</a><a href="#s5">S5</a><a href="#s6">S6</a><a href="#s7">S7</a><a href="#s8">S8</a><a href="#proiect">Proiect</a><a href="#joburi">Joburi</a><a href="#luna3">Luna 3</a><a href="#progres">Progres</a></nav>
+<div class="page" id="azi">
+<div class="top"><span class="label">8 săptămâni · Excel, SQL, Power BI</span><h1>Ghid Data Analyst</h1></div>
+<div class="card lesson"><svg viewBox="0 0 300 300" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="150" cy="150" r="149" opacity=".18"/><circle cx="150" cy="150" r="108" opacity=".3"/><circle cx="150" cy="150" r="69" opacity=".42"/><circle cx="150" cy="150" r="33" opacity=".54" fill="currentColor" stroke="none"/></svg>
+<span class="label">Pasul următor</span><p id="nt">Săptămâna 1, luni</p><p id="nd"></p><a class="btn" id="next" href="#s1">Începe</a></div>
+<div class="card stats"><div class="kpis"><div><span class="label">Făcuți</span><b id="kd">0</b><span class="cap">pași</span></div><hr><div><span class="label">Rămași</span><b id="kr">48</b><span class="cap">pași</span></div></div>
+<div id="weeks"></div><p class="cap">progres pe săptămâni</p></div>
 <div class="intro"><p>Plan de 8 săptămâni pentru cineva care a terminat informatica acum câțiva ani și reia aproape de la zero. Ordinea vine din ce cer angajatorii din Moldova: Excel, SQL, apoi Power BI. Python rămâne pentru luna a treia.</p>
-<p><b>Timp necesar:</b> circa 11 ore pe săptămână. Adică 4 zile a câte 1,5 ore, 4 ore sâmbătă și o oră de Excel când îți convine. Dacă ai mai puțin timp, lungește planul la 10-12 săptămâni și păstrează ordinea.</p></div>
+<p><b>Timp necesar:</b> circa 11 ore pe săptămână. Adică 4 zile a câte 1,5 ore, 4 ore sâmbătă și o oră de Excel când îți convine. Dacă ai mai puțin timp, lungește planul la 10-12 săptămâni și păstrează ordinea.</p></div><div class="orn" aria-hidden="true"><i></i><i></i><i></i></div>
 <main>
 <section class="plain" id="cerinte"><header><h2>Ce cer angajatorii</h2></header><div class="txt"><p>Din 25 de anunțuri citite pe 22 decembrie 2026, atâtea menționează fiecare instrument, fie ca cerință, fie ca avantaj:</p>
 <dl class="bars"><dt>Excel</dt><dd><i style="width:80%"></i><b>20</b></dd><dt>Power BI sau similar</dt><dd><i style="width:56%"></i><b>14</b></dd><dt>SQL</dt><dd><i style="width:52%"></i><b>13</b></dd><dt>Python</dt><dd><i style="width:24%"></i><b>6</b></dd><dt>1C</dt><dd><i style="width:16%"></i><b>4</b></dd></dl>
@@ -164,25 +194,37 @@ EXEC dbo.RaportVanzari @DataStart = '2013-01-01', @DataFinal = '2013-12-31';</co
 <ul><li>Aplică și când ai mai puțină experiență decât scrie în anunț, dacă îndeplinești restul cerințelor.</li><li>Al doilea anunț din tabel e publicat de un recrutor care nu numește clientul. Află cine e angajatorul înainte să trimiți acte personale.</li><li>Multe anunțuri cer româna, rusa sau engleza. Exersează prezentarea proiectului și în engleză.</li></ul></div></section>
 <section class="plain" id="luna3"><header><h2>Luna a treia</h2></header><div class="txt"><ol><li>Python de bază, 2-3 săptămâni, pe futurecoder sau freeCodeCamp.</li><li>Kaggle Pandas, toate cele 6 lecții.</li><li>Refă curățarea datelor din proiect în pandas și compară rezultatul cu cel din SQL.</li><li>Pentru joburi de analist financiar, noțiuni de 1C și contabilitate.</li></ol></div></section>
 </main>
-<footer id="progres"><h2>Progresul tău</h2>
+<div class="orn" aria-hidden="true"><i></i><i></i><i></i></div>
+<footer id="progres"><h2>Progresul tău</h2><div class="card">
 <p>Bifele se salvează doar în browserul acesta. Dacă schimbi telefonul sau ștergi datele browserului, se pierd. Copiază codul din când în când și păstrează-l într-o notiță. Pe alt dispozitiv, lipește-l aici.</p>
-<label for="cod">Codul de progres</label><textarea id="cod" spellcheck="false" autocomplete="off"></textarea>
-<div class="row"><button type="button" id="save">Copiază codul</button><button type="button" id="load">Restaurează din cod</button><button type="button" id="reset">Șterge bifele</button></div><p id="msg" role="status"></p></footer>
+<label class="label" for="cod">Codul de progres</label><textarea id="cod" spellcheck="false" autocomplete="off"></textarea>
+<div class="row"><button type="button" class="btn main" id="save">Copiază codul</button><button type="button" class="btn" id="load">Restaurează din cod</button><button type="button" class="btn" id="reset">Șterge bifele</button></div><p id="msg" role="status"></p></div></footer>
+</div>
+<nav aria-label="Secțiuni">
+<a href="#azi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Azi</a>
+<a href="#resurse"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Resurse</a>
+<a href="#s1" id="plan"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Plan</a>
+<a href="#proiect"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>Proiect</a>
+<a href="#joburi"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Joburi</a></nav>
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],KEY='ghid-da-v1',boxes=$$('.tasks input'),msg=t=>$('#msg').textContent=t;
 $$('.stack').forEach(t=>t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=t.tHead.rows[0].cells[i].textContent)));
 const weeks=$$('.week').map(s=>({id:s.id,b:[...s.querySelectorAll('.tasks input')]}));
-$('#board').innerHTML=weeks.map((w,i)=>`<a href="#${w.id}" aria-label="Săptămâna ${i+1}"><span>S${i+1}</span>${w.b.map(()=>'<i></i>').join('')}</a>`).join('');
-const cols=[...$('#board').children];
+$('#weeks').innerHTML=weeks.map((w,i)=>`<a href="#${w.id}">${w.b.map(()=>'<i></i>').join('')}<span>${i+1}</span></a>`).join('');
+const cols=[...$('#weeks').children];
 const ids=()=>boxes.filter(b=>b.checked).map(b=>b.id);
 const draw=()=>{
-  const n=ids().length;$('#total').textContent=`${n} din ${boxes.length} pași făcuți`;
-  weeks.forEach((w,i)=>w.b.forEach((b,j)=>cols[i].querySelectorAll('i')[j].classList.toggle('on',b.checked)));
-  $$('.cnt').forEach(c=>{const b=[...$('#'+c.dataset.k).querySelectorAll('.tasks input')];c.textContent=`${b.filter(x=>x.checked).length} din ${b.length} bifate`});
-  const nx=boxes.find(b=>!b.checked),a=$('#next');
-  if(!nx){a.textContent='Ai terminat. Vezi luna a treia';a.href='#luna3';return}
-  const k=nx.closest('section').id,d=nx.nextElementSibling.querySelector('b');
-  a.href='#'+k;a.textContent=k==='proiect'?'Urmează: proiectul':`Urmează: săptămâna ${k[1]}, ${d.textContent.toLowerCase()}`;
+  const n=ids().length,nx=boxes.find(b=>!b.checked),k=nx?.closest('section').id;
+  $('#kd').textContent=n;$('#kr').textContent=boxes.length-n;
+  weeks.forEach((w,i)=>{const d=w.b.filter(b=>b.checked).length,c=cols[i];c.classList.toggle('now',w.id===k);c.setAttribute('aria-label',`Săptămâna ${i+1}: ${d} din ${w.b.length} pași făcuți`);
+    c.querySelectorAll('i').forEach((x,j)=>x.classList.toggle('on',j>=w.b.length-d))});
+  $$('.cnt').forEach(c=>{const b=[...$('#'+c.dataset.k).querySelectorAll('.tasks input')];c.textContent=`${b.filter(x=>x.checked).length} din ${b.length} făcuți`});
+  $('#plan').href='#'+(weeks.some(w=>w.id===k)?k:'s1');
+  const a=$('#next');
+  if(!nx){$('#nt').textContent='Totul e gata.';$('#nd').textContent='Ai terminat toți pașii. Urmează luna a treia, cu Python.';a.textContent='Vezi luna a treia';a.href='#luna3';return}
+  const l=nx.nextElementSibling,d=l.querySelector('b');
+  $('#nt').textContent=k==='proiect'?'Proiectul tău':`Săptămâna ${k[1]}, ${d.textContent.toLowerCase()}`;
+  $('#nd').textContent=l.querySelector('span').textContent;a.textContent=n?'Continuă':'Începe';a.href='#'+k;
 };
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(ids()))}catch{msg('Browserul nu permite salvarea. Copiază codul înainte să închizi pagina.')}};
 const apply=a=>{boxes.forEach(b=>b.checked=a.includes(b.id));draw()};
@@ -194,4 +236,7 @@ $$('.copy').forEach(b=>b.onclick=()=>{const p=b.nextElementSibling,end=t=>{b.tex
 $('#save').onclick=()=>{const t=$('#cod');t.value='GDA:'+ids().join(',');copy(t.value,()=>msg('Cod copiat.'),()=>{t.select();msg('Codul e selectat. Copiază-l manual.')})};
 $('#load').onclick=()=>{const v=$('#cod').value.trim();if(!v.startsWith('GDA:'))return msg('Codul trebuie să înceapă cu GDA:');const a=v.slice(4).split(',').filter(Boolean);if(a.some(x=>!boxes.some(b=>b.id===x)))return msg('Codul nu este complet sau conține greșeli. Bifele au rămas neschimbate.');apply(a);store();msg(`Progres restaurat: ${a.length} pași.`)};
 let arm=0;$('#reset').onclick=e=>{const b=e.target;if(!arm){b.textContent='Apasă din nou ca să ștergi';arm=setTimeout(()=>{arm=0;b.textContent='Șterge bifele'},4000);return}clearTimeout(arm);arm=0;b.textContent='Șterge bifele';apply([]);store();msg('Bifele au fost șterse.')};
+const tabs=$$('nav a'),marks=[['azi',0],['resurse',1],['metoda',1],['s1',2],['proiect',3],['joburi',4]].map(([i,t])=>[$('#'+i),t]);
+let tick=0;const spy=()=>{tick=0;let on=0;for(const[e,t]of marks)if(e.getBoundingClientRect().top<innerHeight*.4)on=t;tabs.forEach((a,i)=>a.classList.toggle('on',i===on))};
+addEventListener('scroll',()=>{tick||=requestAnimationFrame(spy)},{passive:true});spy();
 }</script></body></html>
